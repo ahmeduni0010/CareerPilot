@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Pro | Advanced Resume Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-deep: #020617;
+            --surface: #0f172a;
+            --card-bg: #1e293b;
+            --orange-primary: #f97316;
+            --orange-glow: rgba(249, 115, 22, 0.3);
+            --text-main: #f8fafc;
+            --text-dim: #64748b;
+            --red-alert: #ef4444;
+            --green-glow: #10b981;
+            --border-color: rgba(255, 255, 255, 0.06);
+            --nav-height: 70px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-deep); color: var(--text-main); line-height: 1.5; padding-top: var(--nav-height); }
+
+        /* --- STICKY NAV --- */
+        .main-header {
+            position: fixed; top: 0; width: 100%; height: var(--nav-height);
+            background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 4%; z-index: 1000;
+        }
+        .logo { font-size: 20px; font-weight: 800; color: #fff; text-decoration: none; }
+        .logo span { color: var(--orange-primary); }
+        .header-right { display: flex; gap: 15px; align-items: center; }
+
+        /* --- MAIN LAYOUT --- */
+        .dashboard-wrapper {
+            display: grid;
+            grid-template-columns: 320px 1fr 320px;
+            gap: 20px;
+            padding: 30px 4%;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        /* --- COLUMN STYLES --- */
+        .col { display: flex; flex-direction: column; gap: 20px; }
+        .card { 
+            background: var(--surface); 
+            border: 1px solid var(--border-color); 
+            border-radius: 16px; 
+            padding: 20px; 
+            transition: 0.3s ease;
+        }
+        .card:hover { border-color: rgba(249, 115, 22, 0.4); }
+        .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; }
+        .card-header i { color: var(--orange-primary); font-size: 14px; }
+        .card-title { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-dim); }
+
+        /* --- CENTER SCORE AREA --- */
+        .score-hero {
+            display: flex; align-items: center; justify-content: space-around;
+            padding: 40px; background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.1), transparent);
+        }
+        .svg-container { position: relative; width: 180px; height: 180px; }
+        svg { transform: rotate(-90deg); }
+        .circle-bg { fill: none; stroke: #1e293b; stroke-width: 10; }
+        .circle-progress { 
+            fill: none; stroke: var(--orange-primary); stroke-width: 12; 
+            stroke-linecap: round; stroke-dasharray: 565.48; stroke-dashoffset: 565.48;
+            transition: stroke-dashoffset 2s ease-out;
+            filter: drop-shadow(0 0 8px var(--orange-glow));
+        }
+        .score-display { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+        .score-display h1 { font-size: 3rem; font-weight: 800; line-height: 1; }
+
+        /* --- TAGS / KEYWORDS --- */
+        .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag { padding: 5px 12px; border-radius: 6px; font-size: 11px; font-weight: 600; background: var(--card-bg); border: 1px solid var(--border-color); }
+        .tag.match { border-color: var(--green-glow); color: var(--green-glow); }
+        .tag.missing { border-color: var(--red-alert); color: var(--red-alert); opacity: 0.7; }
+
+        /* --- PROGRESS BARS --- */
+        .stat-row { margin-bottom: 15px; }
+        .stat-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; font-weight: 600; }
+        .progress-track { height: 6px; background: #020617; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--orange-primary); width: 0; transition: 1.5s; }
+
+        /* --- ALERTS --- */
+        .alert-box { 
+            background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.1);
+            border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; gap: 12px;
+        }
+        .alert-box i { color: var(--red-alert); font-size: 14px; margin-top: 2px; }
+        .alert-box p { font-size: 12px; color: #cbd5e1; }
+
+        /* --- BUTTONS --- */
+        .btn { 
+            padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; 
+            cursor: pointer; border: none; transition: 0.2s; display: flex; align-items: center; gap: 8px;
+        }
+        .btn-primary { background: var(--orange-primary); color: #fff; }
+        .btn-ghost { background: transparent; color: #fff; border: 1px solid var(--border-color); }
+        .btn:hover { transform: translateY(-2px); filter: brightness(1.2); }
+
+        /* --- WHITE RECOMMENDATION AREA --- */
+        .white-card { background: #fff; color: #020617; padding: 25px; border-radius: 16px; }
+        .white-card h3 { font-size: 1.1rem; margin-bottom: 10px; font-weight: 800; }
+        .white-card p { font-size: 13px; color: #475569; line-height: 1.6; }
+
+        @media (max-width: 1200px) {
+            .dashboard-wrapper { grid-template-columns: 1fr 1.5fr; }
+            .col-right { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="#" class="logo">Career<span>Pilot</span> AI</a>
+        <div class="header-right">
+            <span style="font-size: 12px; color: var(--green-glow); font-weight: 700;"><i class="fas fa-check-circle"></i> SYSTEM STABLE</span>
+            <button class="btn btn-ghost" onclick="location.reload()"><i class="fas fa-sync"></i> RE-SCAN</button>
+            <button class="btn btn-primary"><i class="fas fa-plus"></i> NEW UPLOAD</button>
+        </div>
+    </header>
+
+    <main class="dashboard-wrapper">
+        
+        <div class="col">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-crosshairs"></i><span class="card-title">Role Compatibility</span></div>
+                <div class="stat-row">
+                    <div class="stat-label"><span>Software Engineer</span> <span>92%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 92%;"></div></div>
+                </div>
+                <div class="stat-row">
+                    <div class="stat-label"><span>Product Manager</span> <span>45%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 45%; background: var(--red-alert);"></div></div>
+                </div>
+                <div class="stat-row">
+                    <div class="stat-label"><span>Data Analyst</span> <span>68%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 68%;"></div></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><i class="fas fa-tags"></i><span class="card-title">Keyword Intelligence</span></div>
+                <div class="tag-cloud">
+                    <span class="tag match">React.js</span>
+                    <span class="tag match">TypeScript</span>
+                    <span class="tag missing">AWS Lambda</span>
+                    <span class="tag match">UI/UX</span>
+                    <span class="tag match">Agile</span>
+                    <span class="tag missing">Docker</span>
+                    <span class="tag match">Git</span>
+                    <span class="tag missing">GraphQL</span>
+                </div>
+                <p style="font-size: 11px; color: var(--text-dim); margin-top: 15px;">3 Critical keywords missing for 'Senior' level positions.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><i class="fas fa-user-shield"></i><span class="card-title">Soft Skills Detected</span></div>
+                <ul style="list-style: none; font-size: 12px; color: #cbd5e1;">
+                    <li style="margin-bottom: 8px;"><i class="fas fa-check" style="color:var(--green-glow); margin-right: 8px;"></i> Collaborative Leadership</li>
+                    <li style="margin-bottom: 8px;"><i class="fas fa-check" style="color:var(--green-glow); margin-right: 8px;"></i> Critical Thinking</li>
+                    <li style="margin-bottom: 8px;"><i class="fas fa-check" style="color:var(--green-glow); margin-right: 8px;"></i> Remote Communication</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card score-hero">
+                <div class="svg-container">
+                    <svg width="180" height="180">
+                        <circle class="circle-bg" cx="90" cy="90" r="80"></circle>
+                        <circle class="circle-progress" id="main-circle" cx="90" cy="90" r="80"></circle>
+                    </svg>
+                    <div class="score-display">
+                        <h1 id="main-score">0</h1>
+                        <p style="font-size: 10px; font-weight: 700; color: var(--text-dim);">ATS MATCH</p>
+                    </div>
+                </div>
+                <div style="max-width: 250px;">
+                    <h2 style="font-weight: 800; margin-bottom: 10px;">Looking Good, Alex!</h2>
+                    <p style="font-size: 13px; color: var(--text-dim);">Your resume is optimized for **95% of ATS systems**. Focus on the red alerts to reach 100%.</p>
+                </div>
+            </div>
+
+            <div class="white-card">
+                <h3>Executive Summary</h3>
+                <p>The overall structure of your resume follows the <strong>Harvard Standard</strong>. However, your 'Skills' section is slightly congested. By moving your technical stack to a dedicated column or a bulleted list at the bottom, you can increase the parsing speed by 15%.</p>
+            </div>
+
+            <div class="card" style="flex-grow: 1;">
+                <div class="card-header"><i class="fas fa-history"></i><span class="card-title">Timeline Analysis</span></div>
+                <div style="padding-left: 20px; border-left: 2px solid var(--card-bg); position: relative;">
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="font-size: 13px;">Experience Gaps</h4>
+                        <p style="font-size: 12px; color: var(--text-dim);">No significant gaps detected in the last 5 years. Great consistency!</p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 13px;">Promotion Velocity</h4>
+                        <p style="font-size: 12px; color: var(--text-dim);">You typically promote every 1.8 years. High growth potential signal detected.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col col-right">
+            <div class="card" style="border-color: rgba(239, 68, 68, 0.2);">
+                <div class="card-header"><i class="fas fa-exclamation-triangle" style="color: var(--red-alert);"></i><span class="card-title">Critical Issues</span></div>
+                <div class="alert-box">
+                    <i class="fas fa-times-circle"></i>
+                    <p><strong>Complex Layout:</strong> Double column detected in header. May cause reading errors.</p>
+                </div>
+                <div class="alert-box">
+                    <i class="fas fa-times-circle"></i>
+                    <p><strong>Image Found:</strong> Profile photo detected. Many US-based ATS reject resumes with photos.</p>
+                </div>
+                <div class="alert-box">
+                    <i class="fas fa-warning"></i>
+                    <p><strong>File Name:</strong> "Resume_v2_final.pdf" is generic. Use "Name_Role_Resume.pdf".</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><i class="fas fa-globe"></i><span class="card-title">Industry Benchmarks</span></div>
+                <div style="text-align: center; padding: 10px 0;">
+                    <div style="font-size: 24px; font-weight: 800; color: var(--green-glow);">TOP 8%</div>
+                    <p style="font-size: 11px; color: var(--text-dim);">Compared to other applicants</p>
+                </div>
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 15px 0;">
+                <div class="stat-row">
+                    <div class="stat-label"><span>Readability Index</span> <span>High</span></div>
+                    <div class="stat-label"><span>Contact Score</span> <span>10/10</span></div>
+                </div>
+            </div>
+
+            <div class="card" style="background: var(--orange-primary); color: #fff;">
+                <h4 style="font-size: 14px; margin-bottom: 10px;">Boost Your Score?</h4>
+                <p style="font-size: 12px; opacity: 0.9; margin-bottom: 15px;">Get a 1-on-1 expert review to fix layout issues instantly.</p>
+                <button class="btn" style="background: #fff; color: var(--orange-primary); width: 100%; justify-content: center;">UPGRADE NOW</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        window.onload = () => {
+            const targetScore = 82;
+            const circle = document.getElementById('main-circle');
+            const scoreDisplay = document.getElementById('main-score');
+            
+            // Circumference for r=80 is 502.65
+            const circumference = 2 * Math.PI * 80;
+            const offset = circumference - (targetScore / 100) * circumference;
+
+            setTimeout(() => {
+                circle.style.strokeDashoffset = offset;
+                
+                // Animate Numbers
+                let current = 0;
+                let timer = setInterval(() => {
+                    if(current >= targetScore) clearInterval(timer);
+                    scoreDisplay.innerText = current;
+                    current++;
+                }, 20);
+
+                // Animate All Progress Bars
+                document.querySelectorAll('.progress-fill').forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0';
+                    setTimeout(() => bar.style.width = width, 100);
+                });
+            }, 500);
+        }
+    </script>
+</body>
+</html>

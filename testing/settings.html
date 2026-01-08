@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings | CareerPilot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-deep: #020617;
+            --surface: #0f172a;
+            --card-bg: #1e293b;
+            --orange-primary: #f97316;
+            --text-main: #f8fafc;
+            --text-dim: #64748b;
+            --border-color: rgba(255, 255, 255, 0.06);
+            --red-alert: #ef4444;
+            --nav-height: 70px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-deep); color: var(--text-main); padding-top: var(--nav-height); }
+
+        /* --- HEADER --- */
+        .main-header {
+            position: fixed; top: 0; width: 100%; height: var(--nav-height);
+            background: rgba(2, 6, 23, 0.8); backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 4%; z-index: 1000;
+        }
+        .logo { font-size: 20px; font-weight: 800; color: #fff; text-decoration: none; }
+        .logo span { color: var(--orange-primary); }
+
+        /* --- SETTINGS LAYOUT --- */
+        .settings-wrapper {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            padding: 40px 4%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .session-card {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 25px; margin-top: 20px; display: flex;
+            justify-content: space-between; align-items: center; gap: 20px;
+        }
+        .session-text h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+        .session-text p { font-size: 13px; color: var(--text-dim); }
+        /* --- SIDEBAR NAVIGATION --- */
+        .sidebar-container { position: sticky; top: 110px; height: fit-content; }
+        .settings-nav { display: flex; flex-direction: column; gap: 8px; }
+        .nav-item {
+            padding: 14px 20px;
+            border-radius: 12px;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .nav-item i { width: 20px; }
+        .nav-item:hover, .nav-item.active {
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--orange-primary);
+        }
+
+        /* --- CONTENT CARDS --- */
+        .content-section { display: flex; flex-direction: column; gap: 40px; }
+        .card { background: var(--surface); border-radius: 20px; border: 1px solid var(--border-color); padding: 30px; }
+        .card-header { margin-bottom: 25px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; }
+        .card-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 5px; }
+        .card-desc { color: var(--text-dim); font-size: 0.9rem; }
+
+        /* --- FORMS --- */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .input-group { display: flex; flex-direction: column; gap: 8px; }
+        .input-group label { font-size: 12px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; }
+        .input-group input {
+            background: var(--bg-deep);
+            border: 1px solid var(--border-color);
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+        .input-group input:focus { border-color: var(--orange-primary); }
+
+        /* --- UI PREFERENCES --- */
+        .pref-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border-color); }
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--card-bg); transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--orange-primary); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        /* --- DOWNLOAD SECTION (Unified Buttons) --- */
+        .report-item {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--bg-deep); padding: 18px 24px; border-radius: 12px; margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .report-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        .report-info p { font-size: 12px; color: var(--text-dim); }
+
+        .btn {
+            padding: 10px 22px; border-radius: 8px; font-size: 13px; font-weight: 700;
+            cursor: pointer; border: none; transition: 0.3s; display: flex; align-items: center; gap: 8px;
+        }
+        .btn-primary { background: var(--orange-primary); color: white; }
+        .btn-outline { background: transparent; color: white; border: 1px solid var(--border-color); }
+        .btn-download { background: rgba(249, 115, 22, 0.1); color: var(--orange-primary); border: 1px solid rgba(249, 115, 22, 0.2); }
+        .btn:hover { transform: translateY(-2px); filter: brightness(1.2); }
+
+        /* --- SECURITY SECTION SPECIFICS --- */
+        .security-badge { background: rgba(16, 185, 129, 0.1); color: #10b981; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+
+        @media (max-width: 900px) {
+            .settings-wrapper { grid-template-columns: 1fr; }
+            .sidebar-container { position: static; margin-bottom: 20px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <a href="#" class="logo">Career<span>Pilot</span></a>
+        <button class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+    </header>
+
+    <main class="settings-wrapper">
+        <aside class="sidebar-container">
+            <nav class="settings-nav">
+                <div class="nav-item active" onclick="scrollToSection('profile')"><i class="fas fa-user-circle"></i> Profile Info</div>
+                <div class="nav-item" onclick="scrollToSection('ui')"><i class="fas fa-sliders-h"></i> UI Preferences</div>
+                <div class="nav-item" onclick="scrollToSection('security')"><i class="fas fa-shield-alt"></i> Security</div>
+                <div class="nav-item" onclick="scrollToSection('downloads')"><i class="fas fa-file-download"></i> Downloads</div>
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 10px 0;">
+                <div class="nav-item" style="color: var(--red-alert);"><i class="fas fa-sign-out-alt"></i> Logout</div>
+            </nav>
+        </aside>
+
+        <div class="content-section">
+            
+            <section id="profile" class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Personal Information</h2>
+                    <p class="card-desc">Your basic account information and career focus.</p>
+                </div>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" value="Alex Rivera">
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" value="alex.rivera@example.com">
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 25px;">Update Profile</button>
+            </section>
+
+            <section id="ui" class="card">
+                <div class="card-header">
+                    <h2 class="card-title">UI Preferences</h2>
+                    <p class="card-desc">Customize your dashboard viewing experience.</p>
+                </div>
+                <div class="pref-row">
+                    <div>
+                        <h4 style="font-size: 14px;">Dark Theme</h4>
+                        <p style="font-size: 12px; color: var(--text-dim);">Reduces eye strain in low-light environments.</p>
+                    </div>
+                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+                <div class="pref-row">
+                    <div>
+                        <h4 style="font-size: 14px;">Compact Mode</h4>
+                        <p style="font-size: 12px; color: var(--text-dim);">Show more data in less space.</p>
+                    </div>
+                    <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                </div>
+            </section>
+
+            <section id="security" class="card">
+                <div class="card-header">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div>
+                            <h2 class="card-title">Security & Password</h2>
+                            <p class="card-desc">Manage your password and account protection.</p>
+                        </div>
+                        <span class="security-badge">SECURE</span>
+                    </div>
+                </div>
+                
+                <div class="form-grid" style="margin-bottom: 30px;">
+                    <div class="input-group">
+                        <label>Current Password</label>
+                        <input type="password" placeholder="••••••••">
+                    </div>
+                    <div class="input-group">
+                        <label>New Password</label>
+                        <input type="password" placeholder="Min. 8 characters">
+                    </div>
+                </div>
+
+                <div style="background: var(--bg-deep); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h4 style="font-size: 14px; margin-bottom: 4px;">Two-Factor Authentication (2FA)</h4>
+                            <p style="font-size: 12px; color: var(--text-dim);">Add an extra layer of security to your account.</p>
+                        </div>
+                        <button class="btn btn-outline" style="font-size: 12px;">Enable</button>
+                    </div>
+                </div>
+
+                <div class="session-card">
+                    <div class="session-text">
+                        <h4>Active Login Sessions</h4>
+                        <p>You are currently logged in on 2 separate devices.</p>
+                    </div>
+                    <button class="btn btn-white-red">Logout from all other sessions</button>
+                </div>
+                
+                <button class="btn btn-primary" style="margin-top: 25px;">Save Security Settings</button>
+            </section>
+
+            <section id="downloads" class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Report Downloads</h2>
+                    <p class="card-desc">Access your high-resolution ATS reports and insights.</p>
+                </div>
+
+                <div class="report-item">
+                    <div class="report-info">
+                        <h4>Full ATS Intelligence Audit</h4>
+                        <p>Format: PDF • Date: Dec 28, 2025</p>
+                    </div>
+                    <button class="btn btn-download"><i class="fas fa-download"></i> Download Report</button>
+                </div>
+
+                <div class="report-item">
+                    <div class="report-info">
+                        <h4>Keyword Gap Spreadsheet</h4>
+                        <p>Format: XLSX • Date: Dec 24, 2025</p>
+                    </div>
+                    <button class="btn btn-download"><i class="fas fa-download"></i> Download Report</button>
+                </div>
+
+                <div class="report-item">
+                    <div class="report-info">
+                        <h4>Optimized Resume Template</h4>
+                        <p>Format: DOCX • Date: Dec 20, 2025</p>
+                    </div>
+                    <button class="btn btn-download"><i class="fas fa-download"></i> Download Report</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // Smooth Scroll and Active State Function
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            const headerOffset = 100;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+            });
+
+            // Update Active Class in Sidebar
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+
+        // Optional: Highlight sidebar items on manual scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('onclick').includes(current)) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

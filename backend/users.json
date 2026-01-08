@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1767701488812,
+    "fullName": "asd",
+    "email": "asd@asd",
+    "password": "$2b$10$8hiiPf7r0VejFrHHr0QcBuNdgPmSdXV1vm9Xfe0yq42YaoIWqruy2",
+    "professionalTitle": "asd",
+    "keySkills": [
+      "asd"
+    ],
+    "isNewUser": false
+  },
+  {
+    "id": 1767704531817,
+    "fullName": "asd1",
+    "email": "asd1@asd",
+    "password": "$2b$10$FXrkvBPmG8g5mwfibnhrg.SNX2jeZX80sycGa/N9zxes.o5k4ZXEi",
+    "professionalTitle": "asd1",
+    "keySkills": [
+      "asd"
+    ],
+    "isNewUser": true
+  }
+]
